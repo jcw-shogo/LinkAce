@@ -40,6 +40,7 @@ class Tag extends Model implements Auditable
     use ScopesForUser;
     use ScopesVisibility;
     use SoftDeletes;
+    use ProvidesFullTextSearch;
 
     public $fillable = [
         'user_id',

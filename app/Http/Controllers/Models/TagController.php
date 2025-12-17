@@ -42,7 +42,7 @@ class TagController extends Controller
             ->orderBy($this->orderBy, $this->orderDir);
 
         if ($request->input('filter')) {
-            $tags = $tags->where('name', 'like', '%' . $request->input('filter') . '%');
+            $tags = Tag::searchFullText($tags, 'name', $request->input('filter'));
         }
 
         $tags = $tags->paginate(getPaginationLimit());

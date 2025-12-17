@@ -40,7 +40,7 @@ class ListController extends Controller
             ->orderBy($this->orderBy, $this->orderDir);
 
         if ($request->input('filter')) {
-            $lists = $lists->where('name', 'like', '%' . $request->input('filter') . '%');
+            $lists = LinkList::searchFullText($lists, 'name', $request->input('filter'));
         }
 
         $lists = $lists->paginate(getPaginationLimit());

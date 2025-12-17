@@ -44,16 +44,16 @@ trait SearchesLinks
         if ($this->searchQuery = $request->input('query')) {
             $query = '%' . escapeSearchQuery($this->searchQuery) . '%';
             $search->where(function ($search) use ($request, $query) {
-                $search->where('url', 'like', $query);
+                $search = Link::searchFullText($search, 'url', $query);
 
                 // Also search for the title if applicable
                 if ($this->searchTitle = (bool)$request->input('search_title', false)) {
-                    $search->orWhere('title', 'like', $query);
+                    $search = Link::searchFullText($search, 'title', $query, true);
                 }
 
                 // Also search for the description if applicable
                 if ($this->searchDescription = (bool)$request->input('search_description', false)) {
-                    $search->orWhere('description', 'like', $query);
+                    Link::searchFullText($search, 'description', $query, true);
                 }
             });
         }
@@ -73,7 +73,7 @@ trait SearchesLinks
             $search->doesntHave('lists');
         } elseif ($request->input('only_lists')) {
             $lists = $request->input('only_lists', '[]');
-            $this->searchLists = preg_match('/\[.*\]/', $lists) > 0 ? json_decode($lists) : explode(',', $lists);
+            $this->searchLists = preg_match('/\[.*]/', $lists) > 0 ? json_decode($lists) : explode(',', $lists);
             if (!empty($this->searchLists)) {
                 $search->whereHas('lists', function ($query) {
                     $query->whereIn('id', $this->searchLists);
@@ -86,7 +86,7 @@ trait SearchesLinks
             $search->doesntHave('tags');
         } elseif ($request->input('only_tags')) {
             $tags = $request->input('only_tags', '[]');
-            $this->searchTags = preg_match('/\[.*\]/', $tags) > 0 ? json_decode($tags) : explode(',', $tags);
+            $this->searchTags = preg_match('/\[.*]/', $tags) > 0 ? json_decode($tags) : explode(',', $tags);
             if (!empty($this->searchTags)) {
                 $search->whereHas('tags', function ($query) {
                     $query->whereIn('id', $this->searchTags);

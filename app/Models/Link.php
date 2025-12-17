@@ -54,6 +54,7 @@ class Link extends Model implements Auditable
     use AuditableTrait;
     use HasFactory;
     use ProvidesTaxonomyOutput;
+    use ProvidesFullTextSearch;
     use ScopesForUser;
     use ScopesVisibility;
     use SoftDeletes;

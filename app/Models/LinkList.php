@@ -42,6 +42,7 @@ class LinkList extends Model implements Auditable
     use ScopesForUser;
     use ScopesVisibility;
     use SoftDeletes;
+    use ProvidesFullTextSearch;
 
     public $table = 'lists';
 
